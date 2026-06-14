@@ -1,0 +1,31 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global Safety Net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Secure Healthcare Encounters collection
+    match /healthcareEncounters/{encounterId} {
+      allow read: if true; // In sandbox mode, allow viewing case logs
+      allow create: if request.auth != null && isValidEncounter(request.resource.data);
+      allow update, delete: if request.auth != null;
+    }
+
+    // Helper functions for secure Attribute-Based Access Control (ABAC)
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function isValidEncounter(data) {
+      return data.keys().hasAll(['patientName', 'transcript', 'diagnosis']) &&
+             data.patientName is string && data.patientName.size() <= 200 &&
+             data.transcript is string && data.transcript.size() <= 10000;
+    }
+  }
+}

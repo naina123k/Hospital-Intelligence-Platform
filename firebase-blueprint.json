@@ -1,0 +1,58 @@
+{
+  "entities": {
+    "ClinicalEncounter": {
+      "title": "Clinical Encounter Record",
+      "description": "Information regarding a patient consultation, including raw audio transcript, prompt configuration, and AI-generated SOAP notes, diagnosis and prescriptions.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique encounter trace ID"
+        },
+        "patientName": {
+          "type": "string",
+          "description": "Name of the audited patient"
+        },
+        "date": {
+          "type": "string",
+          "description": "Date of the medical encounter"
+        },
+        "transcript": {
+          "type": "string",
+          "description": "Recognized dialog transcript from audio or manual entry"
+        },
+        "systemPrompt": {
+          "type": "string",
+          "description": "System prompt configuration used during generation"
+        },
+        "diagnosis": {
+          "type": "string",
+          "description": "Formal diagnostic assessments"
+        },
+        "soapNotes": {
+          "type": "object",
+          "description": "Structured medical SOAP document"
+        },
+        "prescriptions": {
+          "type": "string",
+          "description": "Prescription order list"
+        },
+        "recommendations": {
+          "type": "string",
+          "description": "Follow-up notes and wellness directives"
+        },
+        "createdAt": {
+          "type": "string",
+          "description": "Encounter ISO trace timestamp"
+        }
+      },
+      "required": ["patientName", "transcript", "diagnosis", "soapNotes"]
+    }
+  },
+  "firestore": {
+    "/healthcareEncounters/{encounterId}": {
+      "schema": "ClinicalEncounter",
+      "description": "EHR Encounters collection for storing AI-parsed clinician consult reports."
+    }
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "name": "Hospital Intelligence Platform",
+  "description": "An enterprise-grade, AI-powered healthcare dashboard demonstrating clinical co-pilots, predictive risks, medical RAG, RBAC, and hospital operations.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
